@@ -1,5 +1,5 @@
 """
-ASGI config for Favourite_place project.
+ASGI config for favorite_places project.
 
 It exposes the ASGI callable as a module-level variable named ``application``.
 
@@ -11,6 +11,6 @@ import os
 
 from django.core.asgi import get_asgi_application
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'Favourite_place.settings')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'favorite_places.settings')
 
 application = get_asgi_application()

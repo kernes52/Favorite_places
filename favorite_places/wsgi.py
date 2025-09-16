@@ -1,5 +1,5 @@
 """
-WSGI config for Favourite_place project.
+WSGI config for favorite_places project.
 
 It exposes the WSGI callable as a module-level variable named ``application``.
 
@@ -11,6 +11,6 @@ import os
 
 from django.core.wsgi import get_wsgi_application
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'Favourite_place.settings')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'favorite_places.settings')
 
 application = get_wsgi_application()
