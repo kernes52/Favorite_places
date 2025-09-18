@@ -1,0 +1,19 @@
+{% extends 'places/base.html' %}
+
+{% block title %}Мої місця - Улюблені місця{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <h1><i class="fas fa-list"></i> Мої улюблені місця</h1>
+        {% if places %}
+            {% for place in places %}
+                <div class="auth-form" style="margin-bottom: 20px;">
+                    {% include 'places/place_preview.html' with place=place %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Ви ще не додали жодного місця.</p>
+            <p><a href="{% url 'place_add' %}">Додати місце</a></p>
+        {% endif %}
+    </div>
+{% endblock %}

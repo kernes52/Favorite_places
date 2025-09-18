@@ -1,0 +1,28 @@
+{% extends 'places/base.html' %}
+
+{% block title %}Дім - Улюблені місця{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <h1><i class="fas fa-home"></i> Улюблені місця</h1>
+        <p>Відкрийте світ своїх улюблених локацій із стилем і комфортом.</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" name="random"><i class="fas fa-random"></i> Куди піти сьогодні?</button>
+        </form>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="auth-form" style="margin-top: 20px;">
+                    <p>{{ message }}</p>
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% if selected_place %}
+            <div class="auth-form" style="margin-top: 20px;">
+                <h2>Випадкове місце</h2>
+                {% include 'places/place_preview.html' with place=selected_place %}
+            </div>
+        {% endif %}
+        <p><a href="{% url 'place_list' %}">Переглянути всі місця</a></p>
+    </div>
+{% endblock %}
